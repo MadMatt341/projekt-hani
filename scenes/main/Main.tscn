@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dusx2e4tdks5d"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://gd0rmexxgqs8" path="res://assets/environment/moonlit_forest_level_background.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3"]
+[ext_resource type="Script" uid="uid://cisok8y6v4nwf" path="res://scripts/enemies/enemy_spawner.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(5832, 48)
+
+[node name="Main" type="Node2D" unique_id=611032978]
+
+[node name="SkyExtension" type="Polygon2D" parent="." unique_id=172973935]
+z_index = -30
+color = Color(0.04, 0.11, 0.12, 1)
+polygon = PackedVector2Array(0, -180, 5832, -180, 5832, 0, 0, 0)
+
+[node name="BackgroundRoot" type="Node2D" parent="." unique_id=633154788]
+z_index = -20
+
+[node name="Background01" type="Sprite2D" parent="BackgroundRoot" unique_id=1950727307]
+position = Vector2(972, 324)
+scale = Vector2(1.01, 1)
+texture = ExtResource("2")
+
+[node name="Background02" type="Sprite2D" parent="BackgroundRoot" unique_id=1032416845]
+position = Vector2(2916, 324)
+scale = Vector2(1.01, 1)
+texture = ExtResource("2")
+flip_h = true
+
+[node name="Background03" type="Sprite2D" parent="BackgroundRoot" unique_id=1894260286]
+position = Vector2(4860, 324)
+scale = Vector2(1.01, 1)
+texture = ExtResource("2")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=390134265]
+position = Vector2(2916, 584)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=111783358]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1612661116]
+script = ExtResource("4")
+
+[node name="Player" parent="." unique_id=924608219 instance=ExtResource("1")]
+position = Vector2(522, 511)
+
+[node name="HUD" parent="." unique_id=390479759 instance=ExtResource("3")]
